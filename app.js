@@ -322,25 +322,23 @@ class MindMap {
             .on('click', this.click.bind(this))
             .on('dblclick', this.doubleClick.bind(this));
 
-        // 移动端触摸事件
-        if (this.isMobile) {
-            nodeEnter
-                .on('touchstart', (event, d) => {
-                    event.preventDefault(); // 防止默认触摸行为
-                    this.longPressStart(event, d);
-                })
-                .on('touchend', (event, d) => {
-                    event.preventDefault();
-                    this.longPressCancel();
-                    // 如果没有触发长按，则执行点击操作
-                    if (!this.selectedNode) {
-                        this.click(event, d);
-                    }
-                })
-                .on('touchmove', () => {
-                    this.longPressCancel();
-                });
-        }
+        // 触摸事件（支持移动端长按菜单）
+        nodeEnter
+            .on('touchstart', (event, d) => {
+                event.preventDefault(); // 防止默认触摸行为
+                this.longPressStart(event, d);
+            })
+            .on('touchend', (event, d) => {
+                event.preventDefault();
+                this.longPressCancel();
+                // 如果没有触发长按，则执行点击操作
+                if (!this.selectedNode) {
+                    this.click(event, d);
+                }
+            })
+            .on('touchmove', () => {
+                this.longPressCancel();
+            });
 
         nodeEnter.append('circle')
             .attr('r', 1e-6)
