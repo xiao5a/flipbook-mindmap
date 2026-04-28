@@ -262,3 +262,55 @@ kbd {
         border-radius: 12px;
     }
 }
+
+/* 移动端菜单样式 */
+.mobile-menu {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+    max-width: 90vw;
+}
+
+.mobile-menu button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 80px;
+}
+
+.mobile-menu .btn-edit {
+    background: #3b82f6;
+    color: white;
+}
+
+.mobile-menu .btn-add {
+    background: #10b981;
+    color: white;
+}
+
+.mobile-menu .btn-delete {
+    background: #ef4444;
+    color: white;
+}
+
+.mobile-menu .btn-close {
+    background: #6b7280;
+    color: white;
+}
+
+.mobile-menu button:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}

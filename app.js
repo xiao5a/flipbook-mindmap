@@ -10,7 +10,21 @@ class MindMap {
         this.duration = 500;
         this.i = 0;  // 节点ID计数器
 
+        // 检测移动设备
+        this.isMobile = this.detectMobile();
+
+        // 移动端长按相关
+        this.longPressTimer = null;
+        this.longPressDuration = 600; // 长按600ms触发
+        this.selectedNode = null;
+
         this.init();
+    }
+
+    // 检测是否是移动设备
+    detectMobile() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+               window.innerWidth <= 768;
     }
 
     init() {
@@ -38,11 +52,98 @@ class MindMap {
         // 默认展开前两层
         this.root.children.forEach(this.collapse.bind(this));
 
+        // 创建移动端操作菜单
+        if (this.isMobile) {
+            this.createMobileMenu();
+        }
+
         // 绑定事件
         this.setupEventListeners();
 
         // 初始渲染
         this.update(this.root);
+    }
+
+    // 创建移动端操作菜单
+    createMobileMenu() {
+        const menu = d3.select('body').append('div')
+            .attr('id', 'mobile-menu')
+            .attr('class', 'mobile-menu')
+            .style('display', 'none');
+
+        menu.append('div')
+            .attr('class', 'mobile-menu-header')
+            .text('节点操作');
+
+        const buttonContainer = menu.append('div')
+            .attr('class', 'mobile-menu-buttons');
+
+        buttonContainer.append('button')
+            .attr('class', 'mobile-menu-btn')
+            .attr('id', 'mobile-edit')
+            .text('✏️ 编辑');
+
+        buttonContainer.append('button')
+            .attr('class', 'mobile-menu-btn')
+            .attr('id', 'mobile-add')
+            .text('➕ 添加子节点');
+
+        buttonContainer.append('button')
+            .attr('class', 'mobile-menu-btn')
+            .attr('id', 'mobile-delete')
+            .text('❌ 删除节点');
+
+        buttonContainer.append('button')
+            .attr('class', 'mobile-menu-btn mobile-menu-cancel')
+            .attr('id', 'mobile-cancel')
+            .text('取消');
+
+        // 添加遮罩层
+        const overlay = d3.select('body').append('div')
+            .attr('id', 'menu-overlay')
+            .attr('class', 'menu-overlay')
+            .style('display', 'none')
+            .on('click', () => this.hideMobileMenu());
+
+        // 绑定菜单按钮事件
+        document.getElementById('mobile-edit').addEventListener('click', () => {
+            if (this.selectedNode) {
+                this.editNode(this.selectedNode);
+                this.hideMobileMenu();
+            }
+        });
+
+        document.getElementById('mobile-add').addEventListener('click', () => {
+            if (this.selectedNode) {
+                this.addChild(this.selectedNode);
+                this.hideMobileMenu();
+            }
+        });
+
+        document.getElementById('mobile-delete').addEventListener('click', () => {
+            if (this.selectedNode) {
+                this.deleteNode(this.selectedNode);
+                this.hideMobileMenu();
+            }
+        });
+
+        document.getElementById('mobile-cancel').addEventListener('click', () => {
+            this.hideMobileMenu();
+        });
+    }
+
+    // 显示移动端菜单
+    showMobileMenu(d) {
+        this.selectedNode = d;
+        d3.select('#mobile-menu').style('display', 'block');
+        d3.select('#menu-overlay').style('display', 'block');
+    }
+
+    // 隐藏移动端菜单
+    hideMobileMenu() {
+        this.selectedNode = null;
+        d3.select('#mobile-menu').style('display', 'none');
+        d3.select('#menu-overlay').style('display', 'none');
     }
 
     // 折叠节点
@@ -93,8 +194,38 @@ class MindMap {
         }
     }
 
+    // 长按开始
+    longPressStart(event, d) {
+        // 清除之前的定时器
+        if (this.longPressTimer) {
+            clearTimeout(this.longPressTimer);
+        }
+
+        // 设置长按定时器
+        this.longPressTimer = setTimeout(() => {
+            this.showMobileMenu(d);
+            // 震动反馈（如果设备支持）
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }, this.longPressDuration);
+    }
+
+    // 长按取消
+    longPressCancel() {
+        if (this.longPressTimer) {
+            clearTimeout(this.longPressTimer);
+            this.longPressTimer = null;
+        }
+    }
+
     // 双击编辑节点名称
     doubleClick(event, d) {
+        this.editNode(d);
+    }
+
+    // 编辑节点
+    editNode(d) {
         const newName = prompt('编辑节点名称:', d.data.name);
         if (newName && newName.trim()) {
             d.data.name = newName.trim();
@@ -190,6 +321,26 @@ class MindMap {
             .attr('transform', d => `translate(${source.y0},${source.x0})`)
             .on('click', this.click.bind(this))
             .on('dblclick', this.doubleClick.bind(this));
+
+        // 移动端触摸事件
+        if (this.isMobile) {
+            nodeEnter
+                .on('touchstart', (event, d) => {
+                    event.preventDefault(); // 防止默认触摸行为
+                    this.longPressStart(event, d);
+                })
+                .on('touchend', (event, d) => {
+                    event.preventDefault();
+                    this.longPressCancel();
+                    // 如果没有触发长按，则执行点击操作
+                    if (!this.selectedNode) {
+                        this.click(event, d);
+                    }
+                })
+                .on('touchmove', () => {
+                    this.longPressCancel();
+                });
+        }
 
         nodeEnter.append('circle')
             .attr('r', 1e-6)
