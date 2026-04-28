@@ -271,46 +271,73 @@ kbd {
     transform: translateX(-50%);
     background: white;
     border-radius: 16px;
-    padding: 8px;
+    padding: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     z-index: 1000;
-    display: flex;
-    gap: 8px;
     max-width: 90vw;
+    min-width: 300px;
+}
+
+.mobile-menu-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.mobile-menu-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 
 .mobile-menu button {
-    padding: 12px 20px;
+    padding: 14px 12px;
     border: none;
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
-    min-width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
-.mobile-menu .btn-edit {
+#mobile-edit {
     background: #3b82f6;
     color: white;
 }
 
-.mobile-menu .btn-add {
+#mobile-add {
     background: #10b981;
     color: white;
 }
 
-.mobile-menu .btn-delete {
+#mobile-delete {
     background: #ef4444;
     color: white;
 }
 
-.mobile-menu .btn-close {
+#mobile-cancel {
     background: #6b7280;
     color: white;
+    grid-column: span 2;
 }
 
 .mobile-menu button:active {
     transform: scale(0.95);
     opacity: 0.8;
+}
+
+/* 遮罩层 */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
 }

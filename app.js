@@ -52,10 +52,8 @@ class MindMap {
         // 默认展开前两层
         this.root.children.forEach(this.collapse.bind(this));
 
-        // 创建移动端操作菜单
-        if (this.isMobile) {
-            this.createMobileMenu();
-        }
+        // 始终创建移动端操作菜单（用于测试和兼容性）
+        this.createMobileMenu();
 
         // 绑定事件
         this.setupEventListeners();
@@ -322,24 +320,6 @@ class MindMap {
             .on('click', this.click.bind(this))
             .on('dblclick', this.doubleClick.bind(this));
 
-        // 触摸事件（支持移动端长按菜单）
-        nodeEnter
-            .on('touchstart', (event, d) => {
-                event.preventDefault(); // 防止默认触摸行为
-                this.longPressStart(event, d);
-            })
-            .on('touchend', (event, d) => {
-                event.preventDefault();
-                this.longPressCancel();
-                // 如果没有触发长按，则执行点击操作
-                if (!this.selectedNode) {
-                    this.click(event, d);
-                }
-            })
-            .on('touchmove', () => {
-                this.longPressCancel();
-            });
-
         nodeEnter.append('circle')
             .attr('r', 1e-6)
             .style('fill', d => d._children ? '#764ba2' : '#fff');
@@ -351,8 +331,31 @@ class MindMap {
             .text(d => d.data.name)
             .style('fill-opacity', 1e-6);
 
+        // 合并所有节点
+        const allNodes = node.merge(nodeEnter);
+
+        // 绑定触摸事件到所有节点（包括新节点和现有节点）
+        allNodes
+            .on('touchstart', (event, d) => {
+                console.log('Touch start on node:', d.data.name);
+                event.preventDefault(); // 防止默认触摸行为
+                this.longPressStart(event, d);
+            })
+            .on('touchend', (event, d) => {
+                console.log('Touch end on node:', d.data.name, 'selectedNode:', this.selectedNode ? this.selectedNode.data.name : null);
+                event.preventDefault();
+                this.longPressCancel();
+                // 如果没有触发长按，则执行点击操作
+                if (!this.selectedNode) {
+                    this.click(event, d);
+                }
+            })
+            .on('touchmove', () => {
+                this.longPressCancel();
+            });
+
         // 更新节点
-        const nodeUpdate = node.merge(nodeEnter).transition()
+        const nodeUpdate = allNodes.transition()
             .duration(this.duration)
             .attr('transform', d => `translate(${d.y},${d.x})`);
 
