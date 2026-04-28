@@ -1,0 +1,119 @@
+{
+  "name": "Oracle SQL Core Skills Training",
+  "children": [
+    {
+      "name": "Oracle vs MySQL Differences",
+      "children": [
+        {
+          "name": "Auto-increment: SEQUENCE + TRIGGER"
+        },
+        {
+          "name": "Dates: SYSDATE, TO_DATE, TO_CHAR"
+        },
+        {
+          "name": "Concatenation: ||"
+        },
+        {
+          "name": "Paging: ROWNUM + Subquery"
+        },
+        {
+          "name": "NULL: NVL()"
+        },
+        {
+          "name": "Batch Insert: UNION ALL + DUAL"
+        }
+      ]
+    },
+    {
+      "name": "CRUD Operations",
+      "children": [
+        {
+          "name": "INSERT: COMMIT required"
+        },
+        {
+          "name": "SELECT: Avoid SELECT *, use ROWNUM"
+        },
+        {
+          "name": "UPDATE: Validate with SELECT first"
+        },
+        {
+          "name": "DELETE: Prefer soft delete"
+        }
+      ]
+    },
+    {
+      "name": "Window Functions",
+      "children": [
+        {
+          "name": "ROW_NUMBER(): Continuous ranking"
+        },
+        {
+          "name": "RANK(): Skip ranking"
+        },
+        {
+          "name": "DENSE_RANK(): Continuous with ties"
+        },
+        {
+          "name": "LAG()/LEAD(): Prev/Next row"
+        },
+        {
+          "name": "SUM() OVER(): Grouped accumulation"
+        }
+      ]
+    },
+    {
+      "name": "SQL Optimization",
+      "children": [
+        {
+          "name": "Index Optimization: Conditions, Joins, Sorting"
+        },
+        {
+          "name": "Avoid Index Failure: No functions on columns"
+        },
+        {
+          "name": "Subquery: EXISTS over IN"
+        },
+        {
+          "name": "Aggregation: WHERE filtering"
+        },
+        {
+          "name": "Coding: Table aliases and bind variables"
+        }
+      ]
+    },
+    {
+      "name": "Common Pitfalls",
+      "children": [
+        {
+          "name": "Missing COMMIT"
+        },
+        {
+          "name": "Cartesian Product"
+        },
+        {
+          "name": "Full Table Scan"
+        },
+        {
+          "name": "Deep Subquery Nesting (>3 layers)"
+        }
+      ]
+    },
+    {
+      "name": "Action Checklist",
+      "children": [
+        {
+          "name": "Sequence + Trigger setup"
+        },
+        {
+          "name": "Date format handling"
+        },
+        {
+          "name": "Execution plan analysis"
+        },
+        {
+          "name": "Soft delete implementation"
+        }
+      ]
+    }
+  ]
+}

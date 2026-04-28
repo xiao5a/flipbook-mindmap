@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipbook - 本地思维导图编辑器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>📘 Flipbook</h1>
+        <div class="toolbar">
+            <button id="expandAll" class="btn">📂 全部展开</button>
+            <button id="collapseAll" class="btn">📁 全部收起</button>
+            <button id="exportJson" class="btn">💾 导出 JSON</button>
+            <button id="importJson" class="btn">📂 导入 JSON</button>
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="mindmap" class="mindmap"></div>
+    </div>
+
+    <div class="help">
+        <h3>快捷键说明</h3>
+        <ul>
+            <li><kbd>点击节点</kbd> - 展开/折叠子节点</li>
+            <li><kbd>双击节点</kbd> - 编辑节点名称</li>
+            <li><kbd>Shift + 点击</kbd> - 添加子节点</li>
+            <li><kbd>Alt + 点击</kbd> - 删除节点</li>
+            <li><kbd>鼠标滚轮</kbd> - 缩放画布</li>
+            <li><kbd>拖拽画布</kbd> - 移动视图</li>
+        </ul>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
