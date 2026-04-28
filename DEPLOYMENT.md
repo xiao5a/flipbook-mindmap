@@ -2,6 +2,19 @@
 
 本指南将帮助你将 Flipbook 思维导图项目部署到云端，使其可以在手机和任何设备上访问。
 
+## 🚀 当前部署状态
+
+**项目已成功部署：**
+- 📍 部署地址：https://xiao5a.github.io/flipbook-mindmap/
+- 📦 GitHub 仓库：https://github.com/xiao5a/flipbook-mindmap
+- 🌐 平台：GitHub Pages
+- 📱 功能：支持桌面端和移动端（包括触摸交互）
+- ✨ 特色：长按节点显示操作菜单，完美适配移动设备
+
+**你可以立即访问上述地址体验！**
+
+---
+
 ## 🌟 推荐部署方案
 
 ### 方案1：Netlify（最简单）⭐⭐⭐⭐⭐
@@ -114,12 +127,13 @@
 - ✅ 自动部署
 - ✅ 版本控制
 - ✅ 开源协作
+- ✅ 无需安装额外工具
 
 **步骤：**
 
 1. **创建 GitHub 仓库**
    - 访问 [github.com/new](https://github.com/new)
-   - 仓库名称：`flipbook`（或自定义）
+   - 仓库名称：`flipbook-mindmap`（或自定义）
    - 选择 Public 或 Private
    - 不初始化 README
    - 点击 "Create repository"
@@ -146,12 +160,12 @@
 5. **推送到 GitHub**
    ```bash
    # 替换为你的 GitHub 用户名
-   git remote add origin https://github.com/YOUR_USERNAME/flipbook.git
+   git remote add origin https://github.com/YOUR_USERNAME/flipbook-mindmap.git
    git branch -M main
    git push -u origin main
    ```
 
-6. **启用 GitHub Pages**
+6. **启用 GitHub Pages（方法一：通过 UI）**
    - 访问你的仓库页面
    - 点击 "Settings" 标签
    - 在左侧菜单找到 "Pages"
@@ -161,8 +175,29 @@
      - 点击 "Save"
    - 等待几分钟，GitHub 会构建和部署
 
-7. **获取访问地址**
-   - URL 格式：`https://YOUR_USERNAME.github.io/flipbook/`
+7. **启用 GitHub Pages（方法二：通过 API，推荐用于自动化）**
+   ```bash
+   # 需要先创建 GitHub Personal Access Token
+   # 访问 https://github.com/settings/tokens
+   # 创建 Token，选择 repo 权限
+
+   # 启用 Pages
+   curl -X POST \
+     -H "Authorization: token YOUR_TOKEN" \
+     -H "Accept: application/vnd.github.v3+json" \
+     https://api.github.com/repos/YOUR_USERNAME/flipbook-mindmap/pages \
+     -d '{"source":{"branch":"main","path":"/"}}'
+   ```
+
+8. **获取访问地址**
+   - URL 格式：`https://YOUR_USERNAME.github.io/flipbook-mindmap/`
+   - 示例：`https://xiao5a.github.io/flipbook-mindmap/`
+
+**实际部署记录：**
+- 仓库：https://github.com/xiao5a/flipbook-mindmap
+- 部署地址：https://xiao5a.github.io/flipbook-mindmap/
+- 分支：main
+- 源路径：/ (root)
 
 ---
 
@@ -176,10 +211,21 @@
 - 平板（≥768px）：优化的节点间距和字体大小
 - 手机（<480px）：紧凑布局，触摸友好的按钮
 
+✅ **触摸交互（长按菜单）**
+- **长按节点（600ms）**：显示操作菜单
+  - 编辑节点
+  - 添加子节点
+  - 删除节点
+  - 关闭菜单
+- **短按节点**：展开/折叠节点
+- 长按时有震动反馈（如果设备支持）
+- 移动时取消长按，避免误触
+
 ✅ **触摸优化**
 - 更大的点击区域
 - 支持触摸缩放和拖拽
 - 防止误触的间距调整
+- 触摸事件防止默认行为
 
 ✅ **性能优化**
 - CSS 动画硬件加速
